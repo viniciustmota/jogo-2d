@@ -1,0 +1,57 @@
+<canvas style="border: solid" width="500" height="500"></canvas>
+
+<script>
+    const tela = document.querySelector("canvas").getContext("2d");
+    const canvas = document.querySelector("canvas");
+
+    let tamanho_linha = 0;
+    let velocidade_linha = 5;
+
+    const alvo = {
+        x: 470,
+        y: 200,
+        altura: 40
+    }
+
+    let atirou = false;
+
+    let velocidade_tiro = 5;
+
+    let tamanho_tiro = 0;
+
+    function loop_do_jogo()
+    {
+        // Desenha o alvo
+        tela.fillStyle = "green";
+        tela.fillRect(alvo.x, alvo.y, 20, alvo.altura)
+
+        tela.fillStyle = "black"
+        tela.fillRect(20, 0, 10, tamanho_linha);
+        tamanho_linha += velocidade_linha;
+
+        // Verifica se "atirou"
+        canvas.onclick = function disparo(){
+            atirou = true;
+        }
+
+        // Se atirou para de descer a linha e começa a desenhar na horizontal
+        if(atirou)
+        {
+            velocidade_linha = 0;
+            tela.fillStyle = "orange";
+            tela.fillRect(30, tamanho_linha - 10, tamanho_tiro, 10);
+            tamanho_tiro += velocidade_tiro;
+        }
+
+        // Verifica fim de jogo
+        if(tamanho_linha > 500)
+        {
+            tela.font = "72px serif";
+            tela.fillStyle = "red";
+            tela.fillText("Fim de jogo!", 50, 250);
+            clearInterval(temporizador);
+        }
+    }
+
+    let temporizador = setInterval(loop_do_jogo, 10)
+</script>
